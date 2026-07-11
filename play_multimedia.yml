@@ -22,8 +22,8 @@
         immich_upload_dir: /mnt/pool/photos
 
         immich_images:
-          ml: ghcr.io/immich-app/immich-machine-learning:v2.7.5-openvino
-          server: ghcr.io/immich-app/immich-server:v2.7.5
+          ml: ghcr.io/immich-app/immich-machine-learning:v3.0.2-openvino
+          server: ghcr.io/immich-app/immich-server:v3.0.2
           postgres: ghcr.io/immich-app/postgres:17-vectorchord0.5.3-pgvector0.8.1
           redis: valkey/valkey:9
 
