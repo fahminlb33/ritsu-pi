@@ -19,6 +19,7 @@ services:
       - "{{ immich_port }}:2283"
     volumes:
       - "{{ immich_upload_dir }}:/data"
+      - "{{ immich_config_dir }}/cache:/cache"
       - "/etc/localtime:/etc/localtime:ro"
     depends_on:
       - redis

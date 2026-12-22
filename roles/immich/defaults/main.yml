@@ -6,9 +6,9 @@ immich_config_dir: "{{ config_root }}/immich"
 immich_upload_dir: /var/lib/immich/uploads
 
 immich_images:
-  ml: ghcr.io/immich-app/immich-machine-learning:v3.0.2-openvino
-  server: ghcr.io/immich-app/immich-server:v3.0.2
-  postgres: ghcr.io/immich-app/postgres:18-vectorchord0.5.3-pgvector0.8.1
+  ml: ghcr.io/immich-app/immich-machine-learning:v4.0.1-openvino
+  server: ghcr.io/immich-app/immich-server:v4.0.1
+  postgres: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
   redis: valkey/valkey:9
 
 immich_hwaccel:

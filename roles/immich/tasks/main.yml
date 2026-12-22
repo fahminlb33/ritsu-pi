@@ -5,8 +5,9 @@
     state: directory
     mode: "0775"
   loop:
-    - "postgres"
+    - "cache"
     - "model-cache"
+    - "postgres"
   ignore_errors: true
 
 - name: Generate Immich config files
