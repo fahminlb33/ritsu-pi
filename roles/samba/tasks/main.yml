@@ -58,7 +58,8 @@
     name: "{{ samba_user.username }}"
     shell: "/sbin/nologin"
     append: true
-    group: "{{ samba_user.group }}"
+    groups: 
+      - "{{ samba_user.group }}"
     create_home: false
     state: present
 
