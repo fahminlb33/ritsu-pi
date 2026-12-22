@@ -3,7 +3,7 @@ name = "ritsu-pi"
 version = "0.1.0"
 description = "Full stack home server in Raspberry Pi"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
     "ansible>=11.5.0",
     "ansible-core>=2.18.5",
