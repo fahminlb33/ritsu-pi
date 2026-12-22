@@ -71,3 +71,9 @@
 
     use_comments_over_names = True  # when available, forces using comments over the interfaces names
     check_for_updates = False       # check for available ROS updates
+
+    ups = False                     # UPS metrics (needs the ups package; 1 extra API read per scrape plus 1 per enabled UPS)
+    ipsec_status = False            # IPSec configured peer / policy / SA status metrics (needs ipsec; 4 extra API reads per scrape)
+    ethernet_stats = False          # Ethernet port error, frame type, frame size and queue counters (1 extra API read per scrape)
+    ospf = False                    # OSPF neighbors & LSA count metrics
+    ospf_routes = False             # OSPF route cost per route (needs ospf; Warning: High Cardinality on large OSPF domains)
