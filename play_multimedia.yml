@@ -8,12 +8,12 @@
       tags: [media, jellyfin]
       vars:
         jellyfin_state: present
-        jellyfin_image: jellyfin/jellyfin:10.11.10
+        jellyfin_image: jellyfin/jellyfin:12.4
         jellyfin_media_dir: /mnt/pool/media_root/media
         jellyfin_port: 8008
 
     - role: immich
-      tags: [networking, security, pihole]
+      tags: [media, immich]
       vars:
         immich_state: present
         immich_port: 8009
@@ -22,9 +22,9 @@
         immich_upload_dir: /mnt/pool/photos
 
         immich_images:
-          ml: ghcr.io/immich-app/immich-machine-learning:v3.0.2-openvino
-          server: ghcr.io/immich-app/immich-server:v3.0.2
-          postgres: ghcr.io/immich-app/postgres:17-vectorchord0.5.3-pgvector0.8.1
+          ml: ghcr.io/immich-app/immich-machine-learning:v4.0.1-openvino
+          server: ghcr.io/immich-app/immich-server:v4.0.1
+          postgres: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
           redis: valkey/valkey:9
 
         immich_hwaccel:
@@ -38,7 +38,7 @@
           storage_type: HDD
 
     - role: arr_stack
-      tags: [networking, security, vpn, gluetun]
+      tags: [media, networking, arr, torrent]
       vars:
         arr_stack_state: present
         arr_stack_config_dir: "{{ config_root }}/arr-stack"
@@ -46,7 +46,7 @@
 
         # VPN
         arr_stack_gluetun:
-          image: qmcgaw/gluetun:v3.41.1
+          image: qmcgaw/gluetun:v3.41.3
           env:
             TZ: "{{ timezone }}"
             VPN_TYPE: "openvpn"
@@ -62,7 +62,7 @@
 
         # Downloaders
         arr_stack_jdownloader:
-          image: jlesage/jdownloader-2:v26.03.1
+          image: jlesage/jdownloader-2:v26.12.1
           download_dir: "/mnt/pool/downloads"
           # auth
           myjd:
@@ -78,34 +78,34 @@
             web_port: 8007
 
         arr_stack_qbittorrent:
-          image: lscr.io/linuxserver/qbittorrent:5.2.2_v2.0.13-ls463
+          image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls487
           port: 8005
 
         # Arr Stack
         arr_stack_bazarr:
-          image: lscr.io/linuxserver/bazarr:v1.5.6-ls342
+          image: lscr.io/linuxserver/bazarr:v1.6.2-ls372
           port: 8201
 
         arr_stack_radarr:
-          image: lscr.io/linuxserver/radarr:6.1.1.10360-ls297
+          image: lscr.io/linuxserver/radarr:7.0.3.10918-ls328
           port: 8202
 
         arr_stack_lidarr:
-          image: lscr.io/linuxserver/lidarr:3.1.0.4875-ls22
+          image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls48
           port: 8203
 
         arr_stack_sonarr:
-          image: lscr.io/linuxserver/sonarr:4.0.17.2952-ls305
+          image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls5
           port: 8204
 
         arr_stack_prowlarr:
-          image: lscr.io/linuxserver/prowlarr:2.3.5.5327-ls141
+          image: lscr.io/linuxserver/prowlarr:3.0.2.5780-ls169
           port: 8205
 
         arr_stack_jackett:
-          image: lscr.io/linuxserver/jackett:v0.24.1985-ls417
+          image: lscr.io/linuxserver/jackett:v0.24.3073-ls38
           port: 8206
 
         arr_stack_flaresolverr:
-          image: ghcr.io/flaresolverr/flaresolverr:v3.5.0
+          image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
           port: 8207

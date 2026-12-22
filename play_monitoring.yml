@@ -12,13 +12,13 @@
 
         monitoring_dockhand:
           state: present
-          image: fnsys/dockhand:v1.0.35
+          image: fnsys/dockhand:v1.0.62
           # access
           port: 8013
 
         monitoring_grafana:
           state: present
-          image: grafana/grafana:13.1.0-25893932881
+          image: grafana/grafana:13.4
           # access
           port: 8003
           # auth
@@ -29,7 +29,7 @@
 
         monitoring_prometheus:
           state: present
-          image: prom/prometheus:v3.12.0
+          image: quay.io/prometheus/prometheus:v3.17.0
           # access
           port: 8004
           # prom settings
@@ -57,12 +57,12 @@
 
           cadvisor:
             state: present
-            image: ghcr.io/google/cadvisor:0.57.0
+            image: ghcr.io/google/cadvisor:0.61.1
             port: 8102
 
           blackbox:
             state: present
-            image: prom/blackbox-exporter:v0.28.0
+            image: quay.io/prometheus/blackbox-exporter:v0.30.0
             port: 8103
             ping_hosts:
               - https://www.google.com
@@ -80,7 +80,7 @@
 
           mikrotik:
             state: present
-            image: ghcr.io/akpw/mktxp:1.2.17
+            image: ghcr.io/akpw/mktxp:2.2.0
             port: 8105
             # Mikrotik router host
             router:
@@ -98,5 +98,5 @@
 
           smartctl:
             state: present
-            image: prometheuscommunity/smartctl-exporter:v0.14.0
+            image: prometheuscommunity/smartctl-exporter:v0.15.0
             port: 8107

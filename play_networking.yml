@@ -31,7 +31,7 @@
         dns_config_dir: "{{ config_root }}/dns"
 
         dns_dnscrypt:
-          image: ghcr.io/klutchell/dnscrypt-proxy:2.1.16
+          image: ghcr.io/klutchell/dnscrypt-proxy:2.1.22
           # auth
           username: "{{ dnscrypt_username }}"
           password: "{{ dnscrypt_password }}"
@@ -40,7 +40,7 @@
           bind_ip: "172.19.1.100"
 
         dns_pihole:
-          image: pihole/pihole:2026.05.0
+          image: pihole/pihole:2026.12.0
           # auth
           password: "{{ pihole_password }}"
           # access
@@ -51,6 +51,6 @@
       tags: [common, dashboard]
       vars:
         dashboard_state: present
-        dashboard_image: ghcr.io/gethomepage/homepage:v1.13.1
+        dashboard_image: ghcr.io/gethomepage/homepage:v2.10.0
         dashboard_config_dir: "{{ config_root }}/dashboard"
         dashboard_port: 8000
