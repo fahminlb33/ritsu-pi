@@ -4,38 +4,38 @@
   vars_files:
     - secrets.yml
   roles:
-    - role: jellyfin
-      tags: [media, jellyfin]
-      vars:
-        jellyfin_state: present
-        jellyfin_image: jellyfin/jellyfin:12.4
-        jellyfin_media_dir: /mnt/pool/media_root/media
-        jellyfin_port: 8008
+    # - role: jellyfin
+    #   tags: [media, jellyfin]
+    #   vars:
+    #     jellyfin_state: present
+    #     jellyfin_image: jellyfin/jellyfin:12.4
+    #     jellyfin_media_dir: /mnt/pool/media_root/media
+    #     jellyfin_port: 8008
 
-    - role: immich
-      tags: [media, immich]
-      vars:
-        immich_state: present
-        immich_port: 8009
+    # - role: immich
+    #   tags: [media, immich]
+    #   vars:
+    #     immich_state: present
+    #     immich_port: 8009
 
-        immich_config_dir: "{{ config_root }}/immich"
-        immich_upload_dir: /mnt/pool/photos
+    #     immich_config_dir: "{{ config_root }}/immich"
+    #     immich_upload_dir: /mnt/pool/photos
 
-        immich_images:
-          ml: ghcr.io/immich-app/immich-machine-learning:v4.0.1-openvino
-          server: ghcr.io/immich-app/immich-server:v4.0.1
-          postgres: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
-          redis: valkey/valkey:9
+    #     immich_images:
+    #       ml: ghcr.io/immich-app/immich-machine-learning:v4.0.1-openvino
+    #       server: ghcr.io/immich-app/immich-server:v4.0.1
+    #       postgres: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+    #       redis: valkey/valkey:9
 
-        immich_hwaccel:
-          ml: openvino
-          transcoding: quicksync
+    #     immich_hwaccel:
+    #       ml: openvino
+    #       transcoding: quicksync
 
-        immich_db:
-          name: immich
-          username: "{{ immich_db_username }}"
-          password: "{{ immich_db_password }}"
-          storage_type: HDD
+    #     immich_db:
+    #       name: immich
+    #       username: "{{ immich_db_username }}"
+    #       password: "{{ immich_db_password }}"
+    #       storage_type: HDD
 
     - role: arr_stack
       tags: [media, networking, arr, torrent]
@@ -101,10 +101,6 @@
         arr_stack_prowlarr:
           image: lscr.io/linuxserver/prowlarr:3.0.2.5780-ls169
           port: 8205
-
-        arr_stack_jackett:
-          image: lscr.io/linuxserver/jackett:v0.24.3073-ls38
-          port: 8206
 
         arr_stack_flaresolverr:
           image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
